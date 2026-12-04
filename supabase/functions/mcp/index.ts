@@ -356,7 +356,11 @@ function serverMeta() {
 function resourceMeta() {
   return {
     resource: RESOURCE,
-    authorization_servers: [PUBLIC_URL],
+    /* Path-scoped self: the origin-root /.well-known/oauth-authorization-server
+       belongs to GoTrue on this stack, so RFC 8414 discovery must resolve via
+       the path-inserted URL derived from THIS identifier (issuer stays the
+       origin, which RFC 8414 3.3 + clients accept for a path-scoped server). */
+    authorization_servers: [RESOURCE],
     scopes_supported: MCP_SCOPES,
     bearer_methods_supported: ['header'],
     resource_name: 'Atrium tasks, docs and chat',
